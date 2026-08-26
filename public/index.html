@@ -8,7 +8,9 @@
 <title>Clearance Hunter</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -19,24 +21,26 @@ body {
 
 header {
   padding: 24px;
-  background: linear-gradient(135deg,#121923,#1e2937);
+  background: linear-gradient(135deg, #121923, #1e2937);
   border-bottom: 1px solid #303844;
 }
 
 .logo {
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 800;
 }
 
-.logo span { color: #ffb000; }
+.logo span {
+  color: #ffb000;
+}
 
 .subtitle {
   color: #aeb8c5;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
   padding: 20px;
 }
@@ -49,23 +53,20 @@ header {
 }
 
 .search-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr auto;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
-input, select {
+input,
+select {
+  width: 100%;
   background: #0c1118;
   color: white;
   border: 1px solid #364352;
   border-radius: 10px;
   padding: 14px;
   font-size: 16px;
-}
-
-input {
-  flex: 1;
-  min-width: 230px;
 }
 
 button {
@@ -80,6 +81,11 @@ button {
 .hunt {
   background: #ffb000;
   color: #111;
+}
+
+.hunt:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 .filters {
@@ -101,7 +107,7 @@ button {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin: 20px 0;
 }
@@ -119,12 +125,8 @@ button {
   color: #ffb000;
 }
 
-.stat small { color:#aeb8c5; }
-
-.section-title {
-  font-size: 22px;
-  font-weight: 750;
-  margin: 25px 0 12px;
+.stat small {
+  color: #aeb8c5;
 }
 
 .notice {
@@ -133,6 +135,19 @@ button {
   padding: 13px;
   border-radius: 8px;
   color: #c9d2dd;
+  line-height: 1.5;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 750;
+  margin: 25px 0 12px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
 
 .deal {
@@ -140,80 +155,150 @@ button {
   border: 1px solid #293340;
   border-radius: 15px;
   padding: 18px;
-  margin-top: 12px;
+  position: relative;
+}
+
+.deal.extreme-card {
+  border: 2px solid #d64545;
 }
 
 .deal-top {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
+  display: flex;
+  gap: 15px;
+}
+
+.product-image {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.deal-info {
+  flex: 1;
 }
 
 .store {
-  color:#8fa1b5;
-  font-size:14px;
+  color: #8fa1b5;
+  font-size: 14px;
 }
 
 .product {
-  font-size:19px;
-  font-weight:700;
-  margin-top:5px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 5px;
+  line-height: 1.3;
+}
+
+.price-row {
+  margin-top: 12px;
 }
 
 .price {
-  color:#63e68b;
-  font-size:28px;
-  font-weight:800;
-  white-space:nowrap;
+  color: #63e68b;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .was {
-  text-decoration:line-through;
-  color:#8e99a7;
-  font-size:14px;
+  text-decoration: line-through;
+  color: #8e99a7;
+  font-size: 15px;
+  margin-left: 8px;
 }
 
 .badges {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-top:12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
 }
 
 .badge {
-  background:#222c38;
-  border-radius:20px;
-  padding:6px 10px;
-  font-size:13px;
+  background: #222c38;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 13px;
 }
 
 .extreme {
-  background:#641d1d;
-  color:#ffb3b3;
+  background: #641d1d;
+  color: #ffb3b3;
 }
 
-.inventory {
-  color:#aeb8c5;
-  margin-top:12px;
-  font-size:14px;
+.savings {
+  background: #173d28;
+  color: #7df0a2;
+}
+
+.details {
+  color: #aeb8c5;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.deal-link {
+  display: inline-block;
+  margin-top: 14px;
+  background: #ffb000;
+  color: #111;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
 }
 
 .empty {
-  text-align:center;
-  padding:45px 15px;
-  color:#8e99a7;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 45px 15px;
+  color: #8e99a7;
+  background: #141b24;
+  border: 1px solid #293340;
+  border-radius: 15px;
+}
+
+.loading {
+  color: #ffb000;
+}
+
+.error {
+  color: #ff8d8d;
 }
 
 footer {
-  color:#718093;
-  text-align:center;
-  padding:30px;
-  font-size:13px;
+  color: #718093;
+  text-align: center;
+  padding: 30px;
+  font-size: 13px;
 }
 
-@media(max-width:700px) {
-  .stats { grid-template-columns:1fr 1fr; }
-  .deal-top { flex-direction:column; }
+@media(max-width: 850px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .results {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 520px) {
+  .deal-top {
+    flex-direction: column;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 180px;
+  }
 }
 </style>
 </head>
@@ -222,87 +307,478 @@ footer {
 
 <header>
   <div class="logo">🔥 Clearance <span>Hunter</span></div>
-  <div class="subtitle">Find extreme local store markdowns before they're gone.</div>
+  <div class="subtitle">
+    Hunt extreme Lowe's and Home Depot markdowns.
+  </div>
 </header>
 
 <div class="container">
 
-<div class="search-panel">
+  <div class="search-panel">
 
-  <div class="search-row">
-    <input id="search" placeholder="Search product, SKU or UPC">
+    <div class="search-row">
 
-    <select id="store">
-      <option>All Stores</option>
-      <option>Lowe's</option>
-      <option>Home Depot</option>
-    </select>
+      <input
+        id="search"
+        placeholder="Product, SKU, UPC, brand or leave blank for clearance"
+      >
 
-    <select id="distance">
-      <option>10 miles</option>
-      <option selected>25 miles</option>
-      <option>50 miles</option>
-      <option>100 miles</option>
-    </select>
+      <input
+        id="location"
+        value="Asheville, North Carolina, United States"
+        placeholder="City, state or ZIP code"
+      >
 
-    <button class="hunt" onclick="hunt()">🔥 Hunt Deals</button>
+      <select id="store">
+        <option>All Stores</option>
+        <option>Lowe's</option>
+        <option>Home Depot</option>
+      </select>
+
+      <button id="huntButton" class="hunt" onclick="hunt()">
+        🔥 Hunt Deals
+      </button>
+
+    </div>
+
+    <div class="filters">
+
+      <button class="filter active" data-filter="all" onclick="setFilter(this)">
+        All Deals
+      </button>
+
+      <button class="filter" data-filter="penny" onclick="setFilter(this)">
+        🚨 Penny / 2¢
+      </button>
+
+      <button class="filter" data-filter="under5" onclick="setFilter(this)">
+        Under $5
+      </button>
+
+      <button class="filter" data-filter="75" onclick="setFilter(this)">
+        75%+ Off
+      </button>
+
+      <button class="filter" data-filter="90" onclick="setFilter(this)">
+        90%+ Off
+      </button>
+
+    </div>
+
   </div>
 
-  <div class="filters">
-    <button class="filter active" onclick="toggle(this)">All Deals</button>
-    <button class="filter" onclick="toggle(this)">🚨 Penny / 2¢</button>
-    <button class="filter" onclick="toggle(this)">Under $5</button>
-    <button class="filter" onclick="toggle(this)">75%+ Off</button>
-    <button class="filter" onclick="toggle(this)">90%+ Off</button>
+  <div class="stats">
+
+    <div class="stat">
+      <strong id="dealCount">0</strong>
+      <small>Deals Found</small>
+    </div>
+
+    <div class="stat">
+      <strong id="extremeCount">0</strong>
+      <small>Extreme Deals</small>
+    </div>
+
+    <div class="stat">
+      <strong id="bestDiscount">--</strong>
+      <small>Best Markdown</small>
+    </div>
+
+    <div class="stat">
+      <strong id="updated">--</strong>
+      <small>Last Scan</small>
+    </div>
+
   </div>
 
-</div>
-
-<div class="stats">
-  <div class="stat"><strong id="dealCount">0</strong><small>Deals Found</small></div>
-  <div class="stat"><strong id="extremeCount">0</strong><small>Extreme Deals</small></div>
-  <div class="stat"><strong>2</strong><small>Retailers</small></div>
-  <div class="stat"><strong id="updated">--</strong><small>Last Scan</small></div>
-</div>
-
-<div class="notice">
-  📍 Clearance pricing and inventory can vary by individual store.
-  Extreme markdowns should always be verified at the store before making a trip.
-</div>
-
-<div class="section-title">🔥 Local Clearance Finds</div>
-
-<div id="results">
-  <div class="empty">
-    <h2>Ready to hunt.</h2>
-    <p>Live deal results will appear here once the data connection is activated.</p>
+  <div class="notice" id="notice">
+    📍 Clearance pricing can vary by individual store. Hidden penny and 2¢
+    discontinued items may not appear in public online data. Always verify
+    extreme markdowns before making a special trip.
   </div>
-</div>
+
+  <div class="section-title">
+    🔥 Local Clearance Finds
+  </div>
+
+  <div id="results" class="results">
+
+    <div class="empty">
+      <h2>Ready to hunt.</h2>
+      <p>
+        Enter an item or leave the search box blank and press
+        <strong>Hunt Deals</strong>.
+      </p>
+    </div>
+
+  </div>
 
 </div>
 
 <footer>
-Clearance Hunter • Local markdown discovery dashboard
+  Clearance Hunter • Live public shopping data • Store pricing may vary
 </footer>
 
 <script>
 
-function toggle(button) {
-  document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
-  button.classList.add("active");
+let allDeals = [];
+let activeFilter = "all";
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 }
 
-function hunt() {
-  document.getElementById("updated").textContent =
-    new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+function money(value) {
+  if (typeof value !== "number") return "";
+  return "$" + value.toFixed(2);
+}
 
-  document.getElementById("results").innerHTML = `
-    <div class="empty">
-      <h2>🔎 Scanner Ready</h2>
-      <p>The dashboard is working. Our next step is connecting the live clearance data source.</p>
+function setFilter(button) {
+
+  document
+    .querySelectorAll(".filter")
+    .forEach(x => x.classList.remove("active"));
+
+  button.classList.add("active");
+
+  activeFilter = button.dataset.filter;
+
+  renderDeals();
+}
+
+function filteredDeals() {
+
+  return allDeals.filter(item => {
+
+    if (activeFilter === "penny") {
+      return item.price !== null && item.price <= 0.05;
+    }
+
+    if (activeFilter === "under5") {
+      return item.price !== null && item.price < 5;
+    }
+
+    if (activeFilter === "75") {
+      return item.discountPercent !== null &&
+             item.discountPercent >= 75;
+    }
+
+    if (activeFilter === "90") {
+      return item.discountPercent !== null &&
+             item.discountPercent >= 90;
+    }
+
+    return true;
+  });
+}
+
+function renderDeals() {
+
+  const results = document.getElementById("results");
+
+  const deals = filteredDeals();
+
+  document.getElementById("dealCount").textContent =
+    deals.length;
+
+  const extremeDeals =
+    deals.filter(item => item.extreme);
+
+  document.getElementById("extremeCount").textContent =
+    extremeDeals.length;
+
+  const discounts =
+    deals
+      .map(item => item.discountPercent)
+      .filter(value => typeof value === "number");
+
+  document.getElementById("bestDiscount").textContent =
+    discounts.length
+      ? Math.max(...discounts) + "%"
+      : "--";
+
+  if (!deals.length) {
+
+    results.innerHTML = `
+      <div class="empty">
+        <h2>No deals match this filter.</h2>
+        <p>
+          Try another filter, retailer, search term or location.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  results.innerHTML = "";
+
+  deals.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className =
+      "deal" + (item.extreme ? " extreme-card" : "");
+
+    let badges = "";
+
+    if (item.price !== null && item.price <= 0.05) {
+      badges += `
+        <span class="badge extreme">
+          🚨 PENNY / 2¢ ALERT
+        </span>
+      `;
+    }
+
+    if (item.discountPercent !== null) {
+      badges += `
+        <span class="badge savings">
+          ${item.discountPercent}% OFF
+        </span>
+      `;
+    }
+
+    if (item.savings !== null) {
+      badges += `
+        <span class="badge savings">
+          Save ${money(item.savings)}
+        </span>
+      `;
+    }
+
+    if (item.price !== null && item.price < 5) {
+      badges += `
+        <span class="badge extreme">
+          🔥 UNDER $5
+        </span>
+      `;
+    }
+
+    let rating = "";
+
+    if (item.rating) {
+      rating =
+        `⭐ ${escapeHtml(item.rating)}`;
+
+      if (item.reviews) {
+        rating +=
+          ` (${escapeHtml(item.reviews)} reviews)`;
+      }
+    }
+
+    card.innerHTML = `
+
+      <div class="deal-top">
+
+        ${
+          item.image
+            ? `<img
+                 class="product-image"
+                 src="${escapeHtml(item.image)}"
+                 alt="Product image"
+               >`
+            : ""
+        }
+
+        <div class="deal-info">
+
+          <div class="store">
+            🏪 ${escapeHtml(item.store)}
+          </div>
+
+          <div class="product">
+            ${escapeHtml(item.title)}
+          </div>
+
+          <div class="price-row">
+
+            <span class="price">
+              ${
+                item.priceText
+                  ? escapeHtml(item.priceText)
+                  : item.price !== null
+                    ? money(item.price)
+                    : "See price"
+              }
+            </span>
+
+            ${
+              item.oldPriceText
+                ? `<span class="was">
+                     ${escapeHtml(item.oldPriceText)}
+                   </span>`
+                : item.oldPrice !== null
+                  ? `<span class="was">
+                       ${money(item.oldPrice)}
+                     </span>`
+                  : ""
+            }
+
+          </div>
+
+          <div class="badges">
+            ${badges}
+          </div>
+
+          <div class="details">
+
+            ${
+              rating
+                ? `<div>${rating}</div>`
+                : ""
+            }
+
+            ${
+              item.delivery
+                ? `<div>
+                     🚚 ${escapeHtml(item.delivery)}
+                   </div>`
+                : ""
+            }
+
+            <div>
+              ⚠️ Verify price and inventory with the store.
+            </div>
+
+          </div>
+
+          ${
+            item.link
+              ? `<a
+                   class="deal-link"
+                   href="${escapeHtml(item.link)}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                 >
+                   View Deal
+                 </a>`
+              : ""
+          }
+
+        </div>
+
+      </div>
+    `;
+
+    results.appendChild(card);
+  });
+}
+
+async function hunt() {
+
+  const search =
+    document.getElementById("search").value.trim();
+
+  const location =
+    document.getElementById("location").value.trim();
+
+  const store =
+    document.getElementById("store").value;
+
+  const button =
+    document.getElementById("huntButton");
+
+  const results =
+    document.getElementById("results");
+
+  button.disabled = true;
+  button.textContent = "Searching...";
+
+  results.innerHTML = `
+    <div class="empty loading">
+      <h2>🔎 Hunting clearance deals...</h2>
+      <p>
+        Checking current public shopping results.
+      </p>
     </div>
   `;
+
+  try {
+
+    const params =
+      new URLSearchParams({
+        q: search,
+        location: location,
+        store: store
+      });
+
+    const response =
+      await fetch(
+        `/api/search?${params.toString()}`
+      );
+
+    const data =
+      await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || "Search failed."
+      );
+    }
+
+    allDeals =
+      Array.isArray(data.results)
+        ? data.results
+        : [];
+
+    if (data.notice) {
+      document.getElementById("notice").textContent =
+        "📍 " + data.notice;
+    }
+
+    document.getElementById("updated").textContent =
+      new Date().toLocaleTimeString(
+        [],
+        {
+          hour: "numeric",
+          minute: "2-digit"
+        }
+      );
+
+    renderDeals();
+
+  } catch(error) {
+
+    allDeals = [];
+
+    results.innerHTML = `
+      <div class="empty error">
+        <h2>⚠️ Search problem</h2>
+        <p>${escapeHtml(error.message)}</p>
+      </div>
+    `;
+
+    document.getElementById("dealCount").textContent =
+      "0";
+
+    document.getElementById("extremeCount").textContent =
+      "0";
+
+    document.getElementById("bestDiscount").textContent =
+      "--";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "🔥 Hunt Deals";
+  }
 }
+
+document
+  .getElementById("search")
+  .addEventListener(
+    "keydown",
+    function(event) {
+      if (event.key === "Enter") {
+        hunt();
+      }
+    }
+  );
 
 </script>
 
