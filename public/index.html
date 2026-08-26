@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151d">
+
+<title>Clearance Hunter</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: #0b0f14;
+  color: white;
+}
+
+header {
+  padding: 24px;
+  background: linear-gradient(135deg,#121923,#1e2937);
+  border-bottom: 1px solid #303844;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.logo span { color: #ffb000; }
+
+.subtitle {
+  color: #aeb8c5;
+  margin-top: 5px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.search-panel {
+  background: #141b24;
+  border: 1px solid #293340;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input, select {
+  background: #0c1118;
+  color: white;
+  border: 1px solid #364352;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+input {
+  flex: 1;
+  min-width: 230px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hunt {
+  background: #ffb000;
+  color: #111;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.filter {
+  background: #222c38;
+  color: #e7edf4;
+}
+
+.filter.active {
+  background: #ffb000;
+  color: #111;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #141b24;
+  border: 1px solid #293340;
+  padding: 17px;
+  border-radius: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #ffb000;
+}
+
+.stat small { color:#aeb8c5; }
+
+.section-title {
+  font-size: 22px;
+  font-weight: 750;
+  margin: 25px 0 12px;
+}
+
+.notice {
+  background: #18202b;
+  border-left: 4px solid #ffb000;
+  padding: 13px;
+  border-radius: 8px;
+  color: #c9d2dd;
+}
+
+.deal {
+  background: #141b24;
+  border: 1px solid #293340;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.deal-top {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.store {
+  color:#8fa1b5;
+  font-size:14px;
+}
+
+.product {
+  font-size:19px;
+  font-weight:700;
+  margin-top:5px;
+}
+
+.price {
+  color:#63e68b;
+  font-size:28px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.was {
+  text-decoration:line-through;
+  color:#8e99a7;
+  font-size:14px;
+}
+
+.badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+.badge {
+  background:#222c38;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:13px;
+}
+
+.extreme {
+  background:#641d1d;
+  color:#ffb3b3;
+}
+
+.inventory {
+  color:#aeb8c5;
+  margin-top:12px;
+  font-size:14px;
+}
+
+.empty {
+  text-align:center;
+  padding:45px 15px;
+  color:#8e99a7;
+}
+
+footer {
+  color:#718093;
+  text-align:center;
+  padding:30px;
+  font-size:13px;
+}
+
+@media(max-width:700px) {
+  .stats { grid-template-columns:1fr 1fr; }
+  .deal-top { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 Clearance <span>Hunter</span></div>
+  <div class="subtitle">Find extreme local store markdowns before they're gone.</div>
+</header>
+
+<div class="container">
+
+<div class="search-panel">
+
+  <div class="search-row">
+    <input id="search" placeholder="Search product, SKU or UPC">
+
+    <select id="store">
+      <option>All Stores</option>
+      <option>Lowe's</option>
+      <option>Home Depot</option>
+    </select>
+
+    <select id="distance">
+      <option>10 miles</option>
+      <option selected>25 miles</option>
+      <option>50 miles</option>
+      <option>100 miles</option>
+    </select>
+
+    <button class="hunt" onclick="hunt()">🔥 Hunt Deals</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" onclick="toggle(this)">All Deals</button>
+    <button class="filter" onclick="toggle(this)">🚨 Penny / 2¢</button>
+    <button class="filter" onclick="toggle(this)">Under $5</button>
+    <button class="filter" onclick="toggle(this)">75%+ Off</button>
+    <button class="filter" onclick="toggle(this)">90%+ Off</button>
+  </div>
+
+</div>
+
+<div class="stats">
+  <div class="stat"><strong id="dealCount">0</strong><small>Deals Found</small></div>
+  <div class="stat"><strong id="extremeCount">0</strong><small>Extreme Deals</small></div>
+  <div class="stat"><strong>2</strong><small>Retailers</small></div>
+  <div class="stat"><strong id="updated">--</strong><small>Last Scan</small></div>
+</div>
+
+<div class="notice">
+  📍 Clearance pricing and inventory can vary by individual store.
+  Extreme markdowns should always be verified at the store before making a trip.
+</div>
+
+<div class="section-title">🔥 Local Clearance Finds</div>
+
+<div id="results">
+  <div class="empty">
+    <h2>Ready to hunt.</h2>
+    <p>Live deal results will appear here once the data connection is activated.</p>
+  </div>
+</div>
+
+</div>
+
+<footer>
+Clearance Hunter • Local markdown discovery dashboard
+</footer>
+
+<script>
+
+function toggle(button) {
+  document.querySelectorAll(".filter").forEach(x => x.classList.remove("active"));
+  button.classList.add("active");
+}
+
+function hunt() {
+  document.getElementById("updated").textContent =
+    new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+
+  document.getElementById("results").innerHTML = `
+    <div class="empty">
+      <h2>🔎 Scanner Ready</h2>
+      <p>The dashboard is working. Our next step is connecting the live clearance data source.</p>
+    </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
