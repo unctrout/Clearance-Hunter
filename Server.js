@@ -1,24 +1,45 @@
-const express = require("express");
+const http = require("http");
+const fs = require("fs");
 const path = require("path");
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+const server = http.createServer((req, res) => {
+  let filePath =
+    req.url === "/"
+      ? path.join(__dirname, "public", "index.html")
+      : path.join(__dirname, "public", req.url);
 
-app.get("/api/status", (req, res) => {
-  res.json({
-    name: "Clearance Hunter",
-    status: "online",
-    message: "Clearance Hunter server is running"
+  const publicDir = path.join(__dirname, "public");
+  const normalized = path.normalize(filePath);
+
+  if (!normalized.startsWith(publicDir)) {
+    res.writeHead(403);
+    return res.end("Forbidden");
+  }
+
+  fs.readFile(normalized, (err, content) => {
+    if (err) {
+      res.writeHead(404);
+      return res.end("Not found");
+    }
+
+    const ext = path.extname(normalized);
+
+    const types = {
+      ".html": "text/html",
+      ".css": "text/css",
+      ".js": "text/javascript"
+    };
+
+    res.writeHead(200, {
+      "Content-Type": types[ext] || "application/octet-stream"
+    });
+
+    res.end(content);
   });
 });
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
-});
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Clearance Hunter running on port ${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Clearance Hunter is running on port ${PORT}`);
 });
